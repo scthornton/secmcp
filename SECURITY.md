@@ -2,11 +2,23 @@
 
 ## Reporting Vulnerabilities
 
-If you discover a security vulnerability in SecMCP, please report it responsibly:
+If you discover a security vulnerability in SecMCP, please report it responsibly.
 
-1. **Email:** scott@perfecxion.ai
-2. **Do not** open a public GitHub issue for security vulnerabilities.
-3. Include steps to reproduce, impact assessment, and any suggested fixes.
+**Email:** scott@perfecxion.ai
+
+**Please include:**
+- Steps to reproduce the vulnerability
+- Impact assessment (what can an attacker do?)
+- Affected server(s) and version
+- Any suggested fixes
+
+**Do not** open a public GitHub issue for security vulnerabilities.
+
+## Response Timeline
+
+- **48 hours** — Initial acknowledgment of your report
+- **7 days** — Status update with assessment and remediation plan
+- **90 days** — Coordinated disclosure window (we ask you to wait before public disclosure)
 
 ## Security Architecture
 
@@ -30,3 +42,7 @@ See `docs/security-guide.md` for the full security design.
 ## Transport Security
 
 v1 uses stdio transport only (local, single-user). HTTP transport with OAuth 2.1 is planned for v2.
+
+## Ethical Use
+
+SecMCP is built for authorized security testing, defensive research, and educational purposes. All adversary emulation capabilities (Caldera, LimaCharlie) require explicit enablement with fail-closed defaults. Users are responsible for ensuring they have authorization to test target systems.
