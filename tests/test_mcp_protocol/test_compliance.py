@@ -51,6 +51,16 @@ CALDERA_SERVER = StdioServerParameters(
     cwd=PROJECT_ROOT,
 )
 
+LC_SERVER = StdioServerParameters(
+    command="uv",
+    args=["run", "--project", PROJECT_ROOT, "python", "-m", "secmcp_limacharlie"],
+    env=_make_env(
+        SECMCP_LC_LC_OID="test-org",
+        SECMCP_LC_LC_API_KEY="test-key-for-compliance-test",
+    ),
+    cwd=PROJECT_ROOT,
+)
+
 
 # ============================================================
 # VirusTotal server compliance
@@ -191,3 +201,73 @@ class TestCalderaCompliance:
                 assert "caldera://abilities" in template_uris
                 assert "caldera://agents" in template_uris
                 assert "caldera://operations/{operation_id}/results" in template_uris
+
+
+# ============================================================
+# LimaCharlie server compliance
+# ============================================================
+
+
+class TestLimaCharlieCompliance:
+    async def test_lists_correct_tools(self):
+        """Server lists exactly 7 tools with correct names."""
+        async with stdio_client(LC_SERVER) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tools = await session.list_tools()
+                tool_names = {t.name for t in tools.tools}
+                assert tool_names == {
+                    "query_sensors",
+                    "get_sensor_info",
+                    "list_detection_rules",
+                    "search_events",
+                    "deploy_detection_rule",
+                    "delete_detection_rule",
+                    "run_yara_scan",
+                }
+
+    async def test_safety_annotations_correct(self):
+        """Read tools have readOnlyHint=True, delete is destructive."""
+        async with stdio_client(LC_SERVER) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tools = await session.list_tools()
+                tool_map = {t.name: t for t in tools.tools}
+
+                for name in ["query_sensors", "get_sensor_info", "list_detection_rules", "search_events"]:
+                    assert tool_map[name].annotations.readOnlyHint is True, f"{name} should be readOnlyHint=True"
+
+                assert tool_map["delete_detection_rule"].annotations.destructiveHint is True
+                assert tool_map["deploy_detection_rule"].annotations.readOnlyHint is False
+
+    async def test_all_tools_have_descriptions(self):
+        """Every tool has a meaningful description."""
+        async with stdio_client(LC_SERVER) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tools = await session.list_tools()
+                for tool in tools.tools:
+                    assert tool.description, f"Tool {tool.name} has no description"
+                    assert len(tool.description) > 20, f"Tool {tool.name} description too short"
+
+    async def test_write_tool_descriptions_mention_safety(self):
+        """Write/destructive tool descriptions mention safety."""
+        async with stdio_client(LC_SERVER) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tools = await session.list_tools()
+                tool_map = {t.name: t for t in tools.tools}
+                assert "SAFETY" in tool_map["deploy_detection_rule"].description
+                assert "SAFETY" in tool_map["delete_detection_rule"].description
+                assert "SAFETY" in tool_map["run_yara_scan"].description
+
+    async def test_all_resources_registered(self):
+        """Server registers all 3 resources."""
+        async with stdio_client(LC_SERVER) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                templates = await session.list_resource_templates()
+                template_uris = {str(t.uriTemplate) for t in templates.resourceTemplates}
+                assert "limacharlie://sensors" in template_uris
+                assert "limacharlie://rules" in template_uris
+                assert "limacharlie://detections/recent" in template_uris
