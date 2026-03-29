@@ -12,14 +12,16 @@ async def get_sensors(ctx: Context) -> str:
     data = await client.get(f"/v1/sensors/{oid}")
     sensors = data.get("sensors", data) if isinstance(data, dict) else data
     results = []
-    for s in (sensors if isinstance(sensors, list) else []):
-        results.append({
-            "sid": s.get("sid", ""),
-            "hostname": s.get("hostname", ""),
-            "platform": s.get("platform", ""),
-            "is_online": s.get("is_online", False),
-            "last_seen": s.get("last_seen", 0),
-        })
+    for s in sensors if isinstance(sensors, list) else []:
+        results.append(
+            {
+                "sid": s.get("sid", ""),
+                "hostname": s.get("hostname", ""),
+                "platform": s.get("platform", ""),
+                "is_online": s.get("is_online", False),
+                "last_seen": s.get("last_seen", 0),
+            }
+        )
     return json.dumps(results, indent=2)
 
 

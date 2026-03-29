@@ -1,5 +1,3 @@
-import os
-
 import pytest
 from secmcp_shared.config import BaseServerConfig
 
@@ -17,7 +15,7 @@ class TestBaseServerConfig:
 
     def test_invalid_log_level_rejected(self, monkeypatch: pytest.MonkeyPatch):
         monkeypatch.setenv("SECMCP_LOG_LEVEL", "TRACE")
-        with pytest.raises(Exception):
+        with pytest.raises(ValueError):
             BaseServerConfig()
 
     def test_audit_file_from_env(self, monkeypatch: pytest.MonkeyPatch, tmp_path):

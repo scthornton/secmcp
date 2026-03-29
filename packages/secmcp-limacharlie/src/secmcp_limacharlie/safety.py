@@ -48,8 +48,7 @@ class LimaCharlieSafetyGuard:
             return  # read-only tools always enabled
         if not getattr(self.config, flag_name):
             raise SafetyViolationError(
-                f"Tool '{tool_name}' is disabled. "
-                f"Set SECMCP_LC_{flag_name.upper()}=true to enable it."
+                f"Tool '{tool_name}' is disabled. Set SECMCP_LC_{flag_name.upper()}=true to enable it."
             )
 
     def check_dry_run(self, tool_name: str, params: dict) -> str | None:

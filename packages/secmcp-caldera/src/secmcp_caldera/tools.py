@@ -39,14 +39,20 @@ async def list_agents(ctx: Context) -> str:
         ]
         result_str = json.dumps(agents, indent=2)
         audit.log_tool_call(
-            tool_name="list_agents", parameters={}, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="list_agents",
+            parameters={},
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="list_agents", parameters={}, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="list_agents",
+            parameters={},
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -71,24 +77,32 @@ async def list_abilities(tactic: str | None = None, technique_id: str | None = N
                 continue
             if technique_id and a.get("technique_id", "") != technique_id:
                 continue
-            abilities.append({
-                "ability_id": a.get("ability_id", ""),
-                "name": a.get("name", ""),
-                "technique_id": a.get("technique_id", ""),
-                "technique_name": a.get("technique_name", ""),
-                "tactic": a.get("tactic", ""),
-                "description": a.get("description", ""),
-            })
+            abilities.append(
+                {
+                    "ability_id": a.get("ability_id", ""),
+                    "name": a.get("name", ""),
+                    "technique_id": a.get("technique_id", ""),
+                    "technique_name": a.get("technique_name", ""),
+                    "tactic": a.get("tactic", ""),
+                    "description": a.get("description", ""),
+                }
+            )
         result_str = json.dumps(abilities, indent=2)
         audit.log_tool_call(
-            tool_name="list_abilities", parameters=params, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="list_abilities",
+            parameters=params,
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="list_abilities", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="list_abilities",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -112,14 +126,20 @@ async def list_adversaries(ctx: Context) -> str:
         ]
         result_str = json.dumps(adversaries, indent=2)
         audit.log_tool_call(
-            tool_name="list_adversaries", parameters={}, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="list_adversaries",
+            parameters={},
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="list_adversaries", parameters={}, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="list_adversaries",
+            parameters={},
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -145,14 +165,20 @@ async def list_operations(ctx: Context) -> str:
         ]
         result_str = json.dumps(operations, indent=2)
         audit.log_tool_call(
-            tool_name="list_operations", parameters={}, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="list_operations",
+            parameters={},
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="list_operations", parameters={}, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="list_operations",
+            parameters={},
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -174,16 +200,18 @@ async def get_operation_status(operation_id: str, ctx: Context) -> str:
         chain = data.get("chain", [])
         truncated_chain = []
         for link in chain:
-            truncated_chain.append({
-                "id": link.get("id", ""),
-                "paw": link.get("paw", ""),
-                "ability": {
-                    "ability_id": link.get("ability", {}).get("ability_id", ""),
-                    "name": link.get("ability", {}).get("name", ""),
-                },
-                "status": link.get("status", -1),
-                "output": str(link.get("output", ""))[:1000],
-            })
+            truncated_chain.append(
+                {
+                    "id": link.get("id", ""),
+                    "paw": link.get("paw", ""),
+                    "ability": {
+                        "ability_id": link.get("ability", {}).get("ability_id", ""),
+                        "name": link.get("ability", {}).get("name", ""),
+                    },
+                    "status": link.get("status", -1),
+                    "output": str(link.get("output", ""))[:1000],
+                }
+            )
 
         result = {
             "id": data.get("id", ""),
@@ -195,14 +223,20 @@ async def get_operation_status(operation_id: str, ctx: Context) -> str:
         }
         result_str = json.dumps(result, indent=2)
         audit.log_tool_call(
-            tool_name="get_operation_status", parameters=params, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="get_operation_status",
+            parameters=params,
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="get_operation_status", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="get_operation_status",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -235,8 +269,11 @@ async def create_operation(
         dry_run_result = safety.check_dry_run("create_operation", {**params, "enforced_name": enforced_name})
         if dry_run_result:
             audit.log_tool_call(
-                tool_name="create_operation", parameters=params, success=True,
-                duration_ms=(time.monotonic() - start) * 1000, result_summary=dry_run_result,
+                tool_name="create_operation",
+                parameters=params,
+                success=True,
+                duration_ms=(time.monotonic() - start) * 1000,
+                result_summary=dry_run_result,
             )
             return dry_run_result
 
@@ -261,15 +298,21 @@ async def create_operation(
 
         # 7. Audit with full details
         audit.log_tool_call(
-            tool_name="create_operation", parameters=params, success=True,
+            tool_name="create_operation",
+            parameters=params,
+            success=True,
             duration_ms=(time.monotonic() - start) * 1000,
-            result_summary=result_str[:500], result_full=result_str,
+            result_summary=result_str[:500],
+            result_full=result_str,
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="create_operation", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="create_operation",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -296,8 +339,11 @@ async def execute_ability(operation_id: str, ability_id: str, agent_paw: str, ct
         dry_run_result = safety.check_dry_run("execute_ability", params)
         if dry_run_result:
             audit.log_tool_call(
-                tool_name="execute_ability", parameters=params, success=True,
-                duration_ms=(time.monotonic() - start) * 1000, result_summary=dry_run_result,
+                tool_name="execute_ability",
+                parameters=params,
+                success=True,
+                duration_ms=(time.monotonic() - start) * 1000,
+                result_summary=dry_run_result,
             )
             return dry_run_result
 
@@ -314,14 +360,20 @@ async def execute_ability(operation_id: str, ability_id: str, agent_paw: str, ct
 
         # 5. Audit with full details
         audit.log_tool_call(
-            tool_name="execute_ability", parameters=params, success=True,
+            tool_name="execute_ability",
+            parameters=params,
+            success=True,
             duration_ms=(time.monotonic() - start) * 1000,
-            result_summary=display[:500], result_full=result_str,
+            result_summary=display[:500],
+            result_full=result_str,
         )
         return display
     except Exception as e:
         audit.log_tool_call(
-            tool_name="execute_ability", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="execute_ability",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e

@@ -1,9 +1,8 @@
 import httpx
 import pytest
 import respx
-
-from secmcp_shared.errors import APIAuthenticationError, APIConnectionError
 from secmcp_caldera.client import CalderaAPIClient
+from secmcp_shared.errors import APIAuthenticationError, APIConnectionError
 
 CALDERA_URL = "http://localhost:8888"
 
@@ -16,17 +15,13 @@ def client():
 class TestCalderaAPIClient:
     @respx.mock
     async def test_get_success(self, client):
-        respx.get(f"{CALDERA_URL}/api/v2/agents").mock(
-            return_value=httpx.Response(200, json=[{"paw": "abc123"}])
-        )
+        respx.get(f"{CALDERA_URL}/api/v2/agents").mock(return_value=httpx.Response(200, json=[{"paw": "abc123"}]))
         result = await client.get("/agents")
         assert result == [{"paw": "abc123"}]
 
     @respx.mock
     async def test_get_sends_key_header(self, client):
-        route = respx.get(f"{CALDERA_URL}/api/v2/agents").mock(
-            return_value=httpx.Response(200, json=[])
-        )
+        route = respx.get(f"{CALDERA_URL}/api/v2/agents").mock(return_value=httpx.Response(200, json=[]))
         await client.get("/agents")
         assert route.calls[0].request.headers["KEY"] == "test-key"
 
@@ -44,9 +39,7 @@ class TestCalderaAPIClient:
 
     @respx.mock
     async def test_post_success(self, client):
-        respx.post(f"{CALDERA_URL}/api/v2/operations").mock(
-            return_value=httpx.Response(200, json={"id": "op-1"})
-        )
+        respx.post(f"{CALDERA_URL}/api/v2/operations").mock(return_value=httpx.Response(200, json={"id": "op-1"}))
         result = await client.post("/operations", json={"name": "test"})
         assert result["id"] == "op-1"
 

@@ -5,10 +5,9 @@ These tests verify that the defense-in-depth controls work correctly.
 """
 
 import pytest
-
-from secmcp_shared.errors import InputValidationError, SafetyViolationError
 from secmcp_caldera.config import CalderaConfig
 from secmcp_caldera.safety import CalderaSafetyGuard
+from secmcp_shared.errors import InputValidationError, SafetyViolationError
 
 
 def make_config(**overrides) -> CalderaConfig:

@@ -1,7 +1,6 @@
 import httpx
 import pytest
 import respx
-
 from secmcp_shared.errors import (
     APIAuthenticationError,
     APIConnectionError,
@@ -20,17 +19,13 @@ def client():
 class TestVirusTotalAPIClient:
     @respx.mock
     async def test_get_success(self, client):
-        respx.get(f"{API_URL}/files/abc123").mock(
-            return_value=httpx.Response(200, json={"data": {"id": "abc123"}})
-        )
+        respx.get(f"{API_URL}/files/abc123").mock(return_value=httpx.Response(200, json={"data": {"id": "abc123"}}))
         result = await client.get("/files/abc123")
         assert result["data"]["id"] == "abc123"
 
     @respx.mock
     async def test_get_sends_api_key_header(self, client):
-        route = respx.get(f"{API_URL}/files/abc123").mock(
-            return_value=httpx.Response(200, json={"data": {}})
-        )
+        route = respx.get(f"{API_URL}/files/abc123").mock(return_value=httpx.Response(200, json={"data": {}}))
         await client.get("/files/abc123")
         assert route.calls[0].request.headers["x-apikey"] == "test-key"
 
@@ -54,9 +49,7 @@ class TestVirusTotalAPIClient:
 
     @respx.mock
     async def test_post_success(self, client):
-        respx.post(f"{API_URL}/files").mock(
-            return_value=httpx.Response(200, json={"data": {"id": "analysis-id"}})
-        )
+        respx.post(f"{API_URL}/files").mock(return_value=httpx.Response(200, json={"data": {"id": "analysis-id"}}))
         result = await client.post("/files", json={"test": True})
         assert result["data"]["id"] == "analysis-id"
 

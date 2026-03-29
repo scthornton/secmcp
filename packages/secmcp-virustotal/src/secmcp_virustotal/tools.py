@@ -29,8 +29,7 @@ def validate_hash(hash_value: str) -> str:
     """Validate a file hash. Returns the hash if valid."""
     if len(hash_value) not in (32, 40, 64):
         raise InputValidationError(
-            f"Invalid hash length: {len(hash_value)}. "
-            "Expected 32 (MD5), 40 (SHA1), or 64 (SHA256) hex characters."
+            f"Invalid hash length: {len(hash_value)}. Expected 32 (MD5), 40 (SHA1), or 64 (SHA256) hex characters."
         )
     if not HASH_PATTERN.fullmatch(hash_value):
         raise InputValidationError("Hash contains non-hexadecimal characters.")
@@ -50,8 +49,7 @@ def validate_domain(domain: str) -> str:
     """Validate a domain name. Returns the domain if valid."""
     if not DOMAIN_PATTERN.fullmatch(domain):
         raise InputValidationError(
-            f"Invalid domain format: '{domain}'. "
-            "Expected a valid domain name (e.g., 'example.com')."
+            f"Invalid domain format: '{domain}'. Expected a valid domain name (e.g., 'example.com')."
         )
     return domain
 
@@ -250,9 +248,7 @@ async def lookup_domain(domain: str, ctx: Context) -> str:
         }
         result_str = json.dumps(result, indent=2)
 
-        recent.append(
-            {"tool": "lookup_domain", "input": domain, "timestamp": time.time(), "summary": result_str[:200]}
-        )
+        recent.append({"tool": "lookup_domain", "input": domain, "timestamp": time.time(), "summary": result_str[:200]})
         if len(recent) > 20:
             recent.pop(0)
 

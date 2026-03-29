@@ -50,8 +50,7 @@ class CalderaSafetyGuard:
             return  # read-only tools are always enabled
         if not getattr(self.config, flag_name):
             raise SafetyViolationError(
-                f"Tool '{tool_name}' is disabled. "
-                f"Set SECMCP_CALDERA_{flag_name.upper()}=true to enable it."
+                f"Tool '{tool_name}' is disabled. Set SECMCP_CALDERA_{flag_name.upper()}=true to enable it."
             )
 
     def check_dry_run(self, tool_name: str, params: dict) -> str | None:
@@ -76,8 +75,7 @@ class CalderaSafetyGuard:
             )
         if group not in self.config.allowed_groups:
             raise SafetyViolationError(
-                f"Group '{group}' is not in the allowed groups list. "
-                f"Allowed: {self.config.allowed_groups}"
+                f"Group '{group}' is not in the allowed groups list. Allowed: {self.config.allowed_groups}"
             )
 
     def enforce_operation_name(self, name: str) -> str:

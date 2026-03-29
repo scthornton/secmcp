@@ -1,14 +1,7 @@
 """Tests for VirusTotal tool functions using respx mocks."""
 
-from unittest.mock import AsyncMock, MagicMock
-
-import httpx
 import pytest
-import respx
-
-from secmcp_shared.audit import AuditLogger
 from secmcp_shared.errors import InputValidationError
-from secmcp_virustotal.rate_limit import TokenBucketRateLimiter
 from secmcp_virustotal.tools import (
     validate_domain,
     validate_hash,

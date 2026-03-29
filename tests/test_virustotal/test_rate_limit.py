@@ -2,7 +2,6 @@ import asyncio
 import time
 
 import pytest
-
 from secmcp_shared.errors import RateLimitExceededError
 from secmcp_virustotal.rate_limit import TokenBucketRateLimiter
 

@@ -1,10 +1,9 @@
 """Safety guard tests for LimaCharlie."""
 
 import pytest
-
-from secmcp_shared.errors import InputValidationError, SafetyViolationError
 from secmcp_limacharlie.config import LimaCharlieConfig
 from secmcp_limacharlie.safety import LimaCharlieSafetyGuard
+from secmcp_shared.errors import InputValidationError, SafetyViolationError
 
 
 def make_config(**overrides) -> LimaCharlieConfig:

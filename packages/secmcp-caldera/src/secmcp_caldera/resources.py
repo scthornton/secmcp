@@ -64,10 +64,12 @@ async def get_operation_results(operation_id: str, ctx: Context) -> str:
     chain = data.get("chain", [])
     results = []
     for link in chain:
-        results.append({
-            "paw": link.get("paw", ""),
-            "ability": link.get("ability", {}).get("name", ""),
-            "status": link.get("status", -1),
-            "output": str(link.get("output", ""))[:1000],
-        })
+        results.append(
+            {
+                "paw": link.get("paw", ""),
+                "ability": link.get("ability", {}).get("name", ""),
+                "status": link.get("status", -1),
+                "output": str(link.get("output", ""))[:1000],
+            }
+        )
     return json.dumps(results, indent=2)

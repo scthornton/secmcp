@@ -10,7 +10,7 @@ SecMCP exposes security platforms to AI agents via the [Model Context Protocol](
 |--------|----------|-------|--------|
 | `secmcp-virustotal` | VirusTotal API v3 | 6 (5 read, 1 write) | Shipping |
 | `secmcp-caldera` | MITRE Caldera | 7 (5 read, 1 write, 1 destructive) | Shipping |
-| `secmcp-limacharlie` | LimaCharlie EDR | 7 | Stretch goal |
+| `secmcp-limacharlie` | LimaCharlie EDR | 7 (4 read, 2 write, 1 destructive) | Shipping |
 
 ## Quickstart
 
@@ -38,6 +38,11 @@ claude mcp add virustotal -- uv run python -m secmcp_virustotal
 # Caldera server (safe defaults: dry-run on, all write tools disabled)
 export SECMCP_CALDERA_CALDERA_API_KEY="your-key"
 claude mcp add caldera -- uv run python -m secmcp_caldera
+
+# LimaCharlie server (safe defaults: dry-run on, all write tools disabled)
+export SECMCP_LC_LC_OID="your-org-id"
+export SECMCP_LC_LC_API_KEY="your-key"
+claude mcp add limacharlie -- uv run python -m secmcp_limacharlie
 ```
 
 ### Add to Claude Desktop
@@ -95,6 +100,7 @@ SecMCP Server Layer
     +-- secmcp-shared (config, errors, audit)
     +-- secmcp-virustotal --> VirusTotal API v3
     +-- secmcp-caldera --> Caldera REST API (localhost:8888)
+    +-- secmcp-limacharlie --> LimaCharlie API (JWT auth)
 ```
 
 ## Tech Stack

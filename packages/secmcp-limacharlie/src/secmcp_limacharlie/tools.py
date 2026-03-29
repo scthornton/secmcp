@@ -29,32 +29,40 @@ async def query_sensors(tag: str | None = None, hostname: str | None = None, *, 
         sensors = data.get("sensors", data) if isinstance(data, dict) else data
 
         results = []
-        for s in (sensors if isinstance(sensors, list) else []):
+        for s in sensors if isinstance(sensors, list) else []:
             info = s if isinstance(s, dict) else {}
             if tag and tag not in info.get("tags", []):
                 continue
             if hostname and hostname.lower() not in info.get("hostname", "").lower():
                 continue
-            results.append({
-                "sid": info.get("sid", ""),
-                "hostname": info.get("hostname", ""),
-                "platform": info.get("platform", ""),
-                "architecture": info.get("architecture", ""),
-                "is_online": info.get("is_online", False),
-                "last_seen": info.get("last_seen", 0),
-                "tags": info.get("tags", []),
-            })
+            results.append(
+                {
+                    "sid": info.get("sid", ""),
+                    "hostname": info.get("hostname", ""),
+                    "platform": info.get("platform", ""),
+                    "architecture": info.get("architecture", ""),
+                    "is_online": info.get("is_online", False),
+                    "last_seen": info.get("last_seen", 0),
+                    "tags": info.get("tags", []),
+                }
+            )
 
         result_str = json.dumps(results, indent=2)
         audit.log_tool_call(
-            tool_name="query_sensors", parameters=params, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="query_sensors",
+            parameters=params,
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="query_sensors", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="query_sensors",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -74,14 +82,20 @@ async def get_sensor_info(sensor_id: str, ctx: Context) -> str:
 
         result_str = json.dumps(data, indent=2, default=str)
         audit.log_tool_call(
-            tool_name="get_sensor_info", parameters=params, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="get_sensor_info",
+            parameters=params,
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="get_sensor_info", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="get_sensor_info",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -102,14 +116,20 @@ async def list_detection_rules(namespace: str = "general", *, ctx: Context) -> s
         rules = data.get("rules", data) if isinstance(data, dict) else data
         result_str = json.dumps(rules, indent=2, default=str)
         audit.log_tool_call(
-            tool_name="list_detection_rules", parameters=params, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="list_detection_rules",
+            parameters=params,
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="list_detection_rules", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="list_detection_rules",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -144,14 +164,20 @@ async def search_events(
 
         result_str = json.dumps(events, indent=2, default=str)
         audit.log_tool_call(
-            tool_name="search_events", parameters=params, success=True,
-            duration_ms=(time.monotonic() - start) * 1000, result_summary=result_str[:500],
+            tool_name="search_events",
+            parameters=params,
+            success=True,
+            duration_ms=(time.monotonic() - start) * 1000,
+            result_summary=result_str[:500],
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="search_events", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="search_events",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -172,8 +198,11 @@ async def deploy_detection_rule(
         dry_run_result = safety.check_dry_run("deploy_detection_rule", {"name": name, "namespace": namespace})
         if dry_run_result:
             audit.log_tool_call(
-                tool_name="deploy_detection_rule", parameters=params, success=True,
-                duration_ms=(time.monotonic() - start) * 1000, result_summary=dry_run_result,
+                tool_name="deploy_detection_rule",
+                parameters=params,
+                success=True,
+                duration_ms=(time.monotonic() - start) * 1000,
+                result_summary=dry_run_result,
             )
             return dry_run_result
 
@@ -184,15 +213,21 @@ async def deploy_detection_rule(
 
         result_str = json.dumps(data, indent=2, default=str)
         audit.log_tool_call(
-            tool_name="deploy_detection_rule", parameters=params, success=True,
+            tool_name="deploy_detection_rule",
+            parameters=params,
+            success=True,
             duration_ms=(time.monotonic() - start) * 1000,
-            result_summary=result_str[:500], result_full=result_str,
+            result_summary=result_str[:500],
+            result_full=result_str,
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="deploy_detection_rule", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="deploy_detection_rule",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -211,8 +246,11 @@ async def delete_detection_rule(rule_name: str, namespace: str = "general", *, c
         dry_run_result = safety.check_dry_run("delete_detection_rule", params)
         if dry_run_result:
             audit.log_tool_call(
-                tool_name="delete_detection_rule", parameters=params, success=True,
-                duration_ms=(time.monotonic() - start) * 1000, result_summary=dry_run_result,
+                tool_name="delete_detection_rule",
+                parameters=params,
+                success=True,
+                duration_ms=(time.monotonic() - start) * 1000,
+                result_summary=dry_run_result,
             )
             return dry_run_result
 
@@ -222,15 +260,21 @@ async def delete_detection_rule(rule_name: str, namespace: str = "general", *, c
 
         result_str = json.dumps({"deleted": rule_name, "response": data}, indent=2, default=str)
         audit.log_tool_call(
-            tool_name="delete_detection_rule", parameters=params, success=True,
+            tool_name="delete_detection_rule",
+            parameters=params,
+            success=True,
             duration_ms=(time.monotonic() - start) * 1000,
-            result_summary=result_str[:500], result_full=result_str,
+            result_summary=result_str[:500],
+            result_full=result_str,
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="delete_detection_rule", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="delete_detection_rule",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
 
@@ -248,8 +292,11 @@ async def run_yara_scan(sensor_id: str, yara_rule: str, file_path: str = "/", *,
         dry_run_result = safety.check_dry_run("run_yara_scan", params)
         if dry_run_result:
             audit.log_tool_call(
-                tool_name="run_yara_scan", parameters=params, success=True,
-                duration_ms=(time.monotonic() - start) * 1000, result_summary=dry_run_result,
+                tool_name="run_yara_scan",
+                parameters=params,
+                success=True,
+                duration_ms=(time.monotonic() - start) * 1000,
+                result_summary=dry_run_result,
             )
             return dry_run_result
 
@@ -259,14 +306,20 @@ async def run_yara_scan(sensor_id: str, yara_rule: str, file_path: str = "/", *,
 
         result_str = json.dumps(data, indent=2, default=str)
         audit.log_tool_call(
-            tool_name="run_yara_scan", parameters=params, success=True,
+            tool_name="run_yara_scan",
+            parameters=params,
+            success=True,
             duration_ms=(time.monotonic() - start) * 1000,
-            result_summary=result_str[:500], result_full=result_str,
+            result_summary=result_str[:500],
+            result_full=result_str,
         )
         return result_str
     except Exception as e:
         audit.log_tool_call(
-            tool_name="run_yara_scan", parameters=params, success=False,
-            duration_ms=(time.monotonic() - start) * 1000, error=str(e),
+            tool_name="run_yara_scan",
+            parameters=params,
+            success=False,
+            duration_ms=(time.monotonic() - start) * 1000,
+            error=str(e),
         )
         raise ToolError(handle_tool_error(e)) from e
