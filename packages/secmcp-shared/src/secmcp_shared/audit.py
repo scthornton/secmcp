@@ -24,16 +24,23 @@ class AuditEntry:
     caller_id: str | None = None  # from MCP client info if available
 
 
+def _redact_value(value: Any) -> Any:
+    """Recursively redact sensitive values in lists and nested structures."""
+    if isinstance(value, dict):
+        return redact_dict(value)
+    if isinstance(value, list):
+        return [_redact_value(item) for item in value]
+    return value
+
+
 def redact_dict(d: dict[str, Any]) -> dict[str, Any]:
-    """Deep-redact sensitive values from a dict."""
+    """Deep-redact sensitive values from a dict, including inside lists."""
     redacted = {}
     for key, value in d.items():
         if any(sensitive in key.lower() for sensitive in REDACT_KEYS):
             redacted[key] = "***REDACTED***"
-        elif isinstance(value, dict):
-            redacted[key] = redact_dict(value)
         else:
-            redacted[key] = value
+            redacted[key] = _redact_value(value)
     return redacted
 
 
@@ -60,7 +67,7 @@ class AuditLogger:
             success=success,
             duration_ms=duration_ms,
             result_summary=result_summary[:500],
-            result_full=result_full,
+            result_full=None,  # full output only in details file
             error=error,
         )
         line = json.dumps(asdict(entry), default=str)
