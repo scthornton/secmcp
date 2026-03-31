@@ -17,6 +17,7 @@ jobs:
       - run: uv sync --all-packages --frozen
       - run: uv run ruff check packages/ tests/
       - run: uv run ruff format --check packages/ tests/
+      - run: uv run mypy packages/ --ignore-missing-imports
 
   test:
     runs-on: ubuntu-latest

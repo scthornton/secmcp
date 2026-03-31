@@ -33,7 +33,8 @@ class VirusTotalAPIClient:
         if response.status_code == 429:
             raise RateLimitExceededError("VirusTotal API rate limit exceeded")
         response.raise_for_status()
-        return response.json()
+        result: dict[str, Any] = response.json()
+        return result
 
     async def post(
         self,
@@ -52,7 +53,8 @@ class VirusTotalAPIClient:
         if response.status_code == 429:
             raise RateLimitExceededError("VirusTotal API rate limit exceeded")
         response.raise_for_status()
-        return response.json()
+        result: dict[str, Any] = response.json()
+        return result
 
     async def close(self) -> None:
         await self._client.aclose()
