@@ -2,7 +2,11 @@
 
 MCP servers exposing security operations tools (VirusTotal, MITRE Caldera, LimaCharlie) to AI agents with defense-in-depth safety controls. Built for SANS SEC598 by [perfecXion.ai](https://perfecxion.ai).
 
-**3 servers, 20 tools, 7 resources, 143 tests.** All write/destructive operations are disabled by default with fail-closed safety controls.
+**3 servers, 20 tools, 7 resources, 153 tests.** All write/destructive operations are disabled by default with fail-closed safety controls.
+
+<p align="center">
+  <img src="docs/images/secmcp-demo.png" alt="SecMCP terminal demo" width="700">
+</p>
 
 ## Background
 
@@ -23,7 +27,7 @@ secmcp/
 │   ├── secmcp-virustotal/          # 6 tools — threat intelligence lookups + file submission
 │   ├── secmcp-caldera/             # 7 tools — adversary emulation with 6-layer safety
 │   └── secmcp-limacharlie/         # 7 tools — EDR sensors, D&R rules, YARA scanning
-├── tests/                          # 143 tests across all packages + MCP protocol compliance
+├── tests/                          # 153 tests across all packages + MCP protocol compliance
 ├── docs/
 │   ├── architecture.md             # System design and principles
 │   ├── security-guide.md           # Threat model and safety controls
