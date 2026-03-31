@@ -66,12 +66,23 @@ class TestDryRun:
 
 class TestInputValidation:
     def test_valid_sensor_id(self):
-        LimaCharlieSafetyGuard.validate_sensor_id("some-sensor-id")
+        LimaCharlieSafetyGuard.validate_sensor_id("550e8400-e29b-41d4-a716-446655440000")
 
     def test_empty_sensor_id_rejected(self):
         with pytest.raises(InputValidationError, match="empty"):
             LimaCharlieSafetyGuard.validate_sensor_id("")
+
+    def test_whitespace_only_sensor_id_rejected(self):
+        with pytest.raises(InputValidationError, match="empty"):
             LimaCharlieSafetyGuard.validate_sensor_id("   ")
+
+    def test_invalid_sensor_id_format_rejected(self):
+        with pytest.raises(InputValidationError, match="Invalid sensor ID"):
+            LimaCharlieSafetyGuard.validate_sensor_id("not-a-valid-uuid")
+
+    def test_sensor_id_rejects_injection_attempt(self):
+        with pytest.raises(InputValidationError, match="Invalid sensor ID"):
+            LimaCharlieSafetyGuard.validate_sensor_id("'; DROP TABLE sensors; --")
 
     def test_valid_rule_name(self):
         LimaCharlieSafetyGuard.validate_rule_name("my-detection-rule_v2.1")
