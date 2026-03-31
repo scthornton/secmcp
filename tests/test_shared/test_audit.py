@@ -28,6 +28,25 @@ class TestRedactDict:
         assert redacted["config"]["password"] == "***REDACTED***"
         assert redacted["config"]["url"] == "http://localhost"
 
+    def test_redacts_inside_list_of_dicts(self):
+        d = {"respond": [{"authorization": "Bearer secret", "ok": 1}]}
+        redacted = redact_dict(d)
+        assert redacted["respond"][0]["authorization"] == "***REDACTED***"
+        assert redacted["respond"][0]["ok"] == 1
+
+    def test_redacts_nested_list_of_lists(self):
+        d = {"data": [[{"token": "abc"}, {"safe": "ok"}]]}
+        redacted = redact_dict(d)
+        assert redacted["data"][0][0]["token"] == "***REDACTED***"
+        assert redacted["data"][0][1]["safe"] == "ok"
+
+    def test_redacts_mixed_list_types(self):
+        d = {"items": ["plain", {"secret": "s3cret"}, 42]}
+        redacted = redact_dict(d)
+        assert redacted["items"][0] == "plain"
+        assert redacted["items"][1]["secret"] == "***REDACTED***"
+        assert redacted["items"][2] == 42
+
     def test_case_insensitive_matching(self):
         d = {"API_KEY": "secret", "Api_Token": "abc"}
         redacted = redact_dict(d)
@@ -102,7 +121,7 @@ class TestAuditLogger:
         assert detail["tool_name"] == "destructive_tool"
         assert detail["result_full"] == "full output here"
 
-    def test_result_full_stored_in_entry(self, tmp_path):
+    def test_result_full_excluded_from_main_log(self, tmp_path):
         log_file = tmp_path / "audit.jsonl"
         logger = AuditLogger(server_name="test", log_file=log_file)
         logger.log_tool_call(
@@ -113,7 +132,26 @@ class TestAuditLogger:
             result_full="full output",
         )
         entry = json.loads(log_file.read_text().strip())
-        assert entry["result_full"] == "full output"
+        assert entry["result_full"] is None
+
+    def test_result_full_only_in_details_file(self, tmp_path):
+        log_file = tmp_path / "audit.jsonl"
+        logger = AuditLogger(server_name="test", log_file=log_file)
+        big_output = "Y" * 12000
+        logger.log_tool_call(
+            tool_name="destructive_tool",
+            parameters={},
+            success=True,
+            duration_ms=1.0,
+            result_full=big_output,
+        )
+        # Main log should not contain the full output
+        main_entry = json.loads(log_file.read_text().strip())
+        assert main_entry["result_full"] is None
+        # Details file should have it, capped at 10k
+        detail_path = log_file.with_suffix(".details.jsonl")
+        detail = json.loads(detail_path.read_text().strip())
+        assert len(detail["result_full"]) == 10000
 
     def test_error_field_recorded(self, tmp_path):
         log_file = tmp_path / "audit.jsonl"
