@@ -58,6 +58,7 @@ All inputs are validated before any API call:
 | Agent paws | Alphanumeric, max 64 chars |
 | Group names | Alphanumeric + underscore/hyphen, max 64 chars |
 | Technique IDs | `T####` or `T####.###` format |
+| Sensor IDs | 36-char lowercase hex UUID regex |
 | Rule names | Alphanumeric + dots/underscores/hyphens, max 256 chars |
 
 ### Layer 5: Audit Logging

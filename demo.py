@@ -78,8 +78,8 @@ def main() -> None:
         ("lookup_ip", "READ"),
         ("lookup_domain", "READ"),
         ("lookup_url", "READ"),
-        ("get_file_behavior", "READ"),
-        ("submit_file_rescan", "WRITE"),
+        ("get_analysis_report", "READ"),
+        ("submit_file", "WRITE"),
     ]
     for name, level in vt_tools:
         print(tool_line(name, level))
@@ -92,7 +92,7 @@ def main() -> None:
         ("list_abilities", "READ", None),
         ("list_adversaries", "READ", None),
         ("list_operations", "READ", None),
-        ("get_operation_report", "READ", None),
+        ("get_operation_status", "READ", None),
         ("create_operation", "WRITE", False),
         ("execute_ability", "DESTRUCTIVE", False),
     ]
