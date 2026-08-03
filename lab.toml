@@ -1,0 +1,17 @@
+id      = "secmcp"
+title   = "secmcp: three real MCP servers"
+intent  = ["mcp"]
+surface = "mac"
+proves  = "VirusTotal, MITRE Caldera and LimaCharlie as MCP servers: 20 tools with fail-closed safety controls, dry-run and ToolAnnotations. 153 tests."
+
+[run]
+launch = "uv run python demo.py"
+
+[requires]
+files = ["pyproject.toml"]
+
+[demo]
+beats = [
+  "real servers rather than fixtures",
+  "claude mcp add virustotal -- uv run python -m secmcp_virustotal",
+]
