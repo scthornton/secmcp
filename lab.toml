@@ -5,6 +5,7 @@ surface = "mac"
 proves  = "VirusTotal, MITRE Caldera and LimaCharlie as MCP servers: 20 tools with fail-closed safety controls, dry-run and ToolAnnotations. 153 tests."
 
 [run]
+oneshot = true   # runs to completion and exits; nothing to tear down
 launch = "uv run python demo.py"
 
 [requires]
